@@ -1,15 +1,27 @@
 <?php
 // Set before including: $page_title, and optionally $page_description, $current ('home', 'events', 'news' or a page slug).
 $current ??= '';
-$menu = [[0, 'home', 'Home', 'index.php'], [20, 'events', 'Events', 'events.php']];
-if (row('SELECT id FROM posts WHERE published = 1 AND post_date <= ? LIMIT 1', [date('Y-m-d')])) {
-    $menu[] = [30, 'news', 'News', 'posts.php'];
-}
+$any = fn(string $sql, array $params = []) => row("SELECT id FROM $sql LIMIT 1", $params) !== null;
+$menu = [[0, 'home', 'Home', 'index.php'], [20, 'events', 'Events', 'index.php#events']];
 if (is_live() || setting('youtube_channel_id') !== '') {
     $menu[] = [25, 'live', is_live() ? 'Live now' : 'Live', 'live.php'];
 }
+if ($any('accounts WHERE published = 1')) {
+    $menu[] = [26, 'give', 'Give', 'index.php#give'];
+}
+if ($any("albums WHERE published = 1 AND photos <> ''")) {
+    $menu[] = [27, 'gallery', 'Gallery', 'gallery.php'];
+}
+if ($any('centres WHERE published = 1')) {
+    $menu[] = [28, 'centres', 'Centres', 'centres.php'];
+}
+if ($any('posts WHERE published = 1 AND post_date <= ?', [date('Y-m-d')])) {
+    $menu[] = [30, 'news', 'News', 'posts.php'];
+}
 foreach (rows('SELECT * FROM pages WHERE published = 1 AND in_menu = 1') as $p) {
-    $menu[] = [$p['sort'], $p['slug'], $p['menu_label'] ?: $p['title'], 'page.php?slug=' . rawurlencode($p['slug'])];
+    // About and Contact have a section on the home page, which leads on to the full page.
+    $url = in_array($p['slug'], ['about', 'contact'], true) ? 'index.php#' . $p['slug'] : 'page.php?slug=' . rawurlencode($p['slug']);
+    $menu[] = [$p['sort'], $p['slug'], $p['menu_label'] ?: $p['title'], $url];
 }
 usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
 ?>
@@ -48,7 +60,7 @@ usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
         <nav class="header-nav-wrap">
             <ul class="header-nav">
                 <?php foreach ($menu as [, $key, $label, $url]): ?>
-                <li<?= $key === $current ? ' class="current"' : '' ?>><a href="<?= e($url) ?>"><?= e($label) ?></a></li>
+                <li<?= $key === $current ? ' class="current"' : '' ?>><a href="<?= e($current === 'home' ? str_replace('index.php#', '#', $url) : $url) ?>"><?= e($label) ?></a></li>
                 <?php endforeach ?>
             </ul>
         </nav>

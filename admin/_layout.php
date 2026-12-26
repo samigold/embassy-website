@@ -3,6 +3,7 @@ declare(strict_types=1);
 require_once __DIR__ . '/../includes/bootstrap.php';
 require_once __DIR__ . '/../includes/types.php';
 require_once __DIR__ . '/../includes/media.php';
+require_once __DIR__ . '/../includes/forms.php';
 
 function admin_top(string $title, string $current = ''): void
 {
@@ -115,6 +116,14 @@ function render_field(string $name, array $f, mixed $value, bool $required = fal
                 echo '<option value="' . e($k) . '"' . ((string) $k === (string) $value ? ' selected' : '') . '>' . e($text) . '</option>';
             }
             echo '</select>';
+            break;
+        case 'images':
+            echo '<div data-photos><ul class="grid">';
+            foreach (photo_list((string) $value) as $p) {
+                echo '<li data-path="' . e($p) . '"><img src="' . e(admin_src($p)) . '" alt="" loading="lazy"></li>';
+            }
+            echo "</ul><input type=\"hidden\" name=\"$name\" value=\"" . e($value) . '">'
+                . "<input type=\"file\" id=\"$id\" multiple accept=\"image/*\"><p class=\"picker-status\" role=\"status\"></p></div>";
             break;
         case 'image':
             echo '<div class="picker" data-picker><img src="' . ($value ? e(admin_src($value)) : '') . '" alt=""' . ($value ? '' : ' hidden') . '>'

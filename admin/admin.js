@@ -2,7 +2,26 @@
     'use strict';
     const csrf = document.querySelector('meta[name=csrf]').content;
 
+    // Phone photos are often larger than the 2 MB many servers accept, so shrink them here first.
+    async function shrink(file) {
+        if (file.size < 1.5e6 || !/^image\/(jpeg|png|webp)$/.test(file.type)) return file;
+        try {
+            const bmp = await createImageBitmap(file);
+            const scale = Math.min(1, 2400 / Math.max(bmp.width, bmp.height));
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(bmp.width * scale);
+            canvas.height = Math.round(bmp.height * scale);
+            canvas.getContext('2d').drawImage(bmp, 0, 0, canvas.width, canvas.height);
+            bmp.close();
+            const blob = await new Promise(done => canvas.toBlob(done, file.type, 0.85));
+            return blob && blob.size < file.size ? new File([blob], file.name, { type: blob.type }) : file;
+        } catch (err) {
+            return file; // The server gives the reason if it cannot use it.
+        }
+    }
+
     async function upload(file) {
+        file = await shrink(file);
         const body = new FormData();
         body.append('file', file, file.name || 'image.png');
         const res = await fetch('media.php', { method: 'POST', body: body, headers: { 'X-CSRF': csrf } });
@@ -81,6 +100,42 @@
         });
         p.querySelector('[data-choose]').onclick = async () => { const path = await chooseImage(); if (path) set(path); };
         clear.onclick = () => { set(''); status.textContent = ''; };
+    });
+
+    document.querySelectorAll('[data-photos]').forEach(p => {
+        const list = p.querySelector('ul'), value = p.querySelector('input[type=hidden]');
+        const file = p.querySelector('input[type=file]'), status = p.querySelector('.picker-status');
+        const sync = () => { value.value = [...list.children].map(li => li.dataset.path).join('\n'); dirty = true; };
+        const button = (text, label, act) => {
+            const b = document.createElement('button');
+            b.type = 'button'; b.textContent = text; b.ariaLabel = label; b.onclick = act;
+            return b;
+        };
+        const dress = li => li.append(
+            button('Earlier', 'Move photo earlier', () => { if (li.previousElementSibling) { li.previousElementSibling.before(li); sync(); } }),
+            button('Remove', 'Remove photo', () => { li.remove(); sync(); })
+        );
+        [...list.children].forEach(dress);
+        file.addEventListener('change', async () => {
+            const files = [...file.files], failed = [];
+            const save = p.closest('form').querySelector('.save .primary');
+            save.disabled = true;
+            for (const [i, f] of files.entries()) {
+                status.textContent = 'Uploading ' + (i + 1) + ' of ' + files.length + '…';
+                try {
+                    const li = document.createElement('li'), img = document.createElement('img');
+                    li.dataset.path = await upload(f);
+                    img.src = '../' + li.dataset.path;
+                    li.append(img);
+                    dress(li);
+                    list.append(li);
+                } catch (err) { failed.push(f.name + ': ' + err.message); }
+            }
+            sync();
+            status.textContent = failed.length ? failed.join(' ') : 'Uploaded. Remember to save.';
+            save.disabled = false;
+            file.value = '';
+        });
     });
 
     const bulk = document.getElementById('bulk');

@@ -8,7 +8,7 @@ admin_top($type['many'], $key);
 ?>
 <div class="bar"><h1><?= $type['many'] ?></h1><a class="button primary" href="edit.php?type=<?= $key ?>">Add <?= $type['one'] ?></a></div>
 <?php if (!$items): ?>
-<p class="empty">Nothing here yet.<?= $key === 'slides' ? ' The slideshow appears on the home page once you add a photo.' : ($key === 'posts' ? ' News appears in the website menu once you publish a post.' : '') ?></p>
+<p class="empty">Nothing here yet.<?= $key === 'slides' ? ' The home page always starts with the main heading from Settings. Banners you add here rotate after it.' : ($key === 'albums' || $key === 'centres' || $key === 'accounts' ? ' It appears on the website and in the menu once you add one.' : '') . ($key === 'posts' ? ' News appears in the website menu once you publish a post.' : '') ?></p>
 <?php else: ?>
 <table>
     <thead><tr><th scope="col"><?= $type['fields']['title'][0] ?></th><th scope="col"><?= $type['column'][0] ?></th><th scope="col">Status</th></tr></thead>

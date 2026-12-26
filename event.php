@@ -1,7 +1,18 @@
 <?php
 require __DIR__ . '/includes/bootstrap.php';
+require __DIR__ . '/includes/forms.php';
 
 $ev = with_occurrence(item_or_404('events'), date('Y-m-d'));
+$register = register_url($ev);
+$has_form = $register !== '' && $ev['registration'] === 'form';
+$error = null;
+if ($has_form && $_SERVER['REQUEST_METHOD'] === 'POST') {
+    $error = handle_form('register', $ev);
+    if (!$error) {
+        redirect('event.php?slug=' . rawurlencode($ev['slug']) . '&sent=1#form');
+    }
+}
+
 $page_title = $ev['title'];
 $page_description = $ev['summary'];
 $current = 'events';
@@ -19,6 +30,14 @@ $meta = ['Age' => $ev['age'], 'Cost' => $ev['cost'], 'Date' => event_date_text($
                     <ul class="event-meta">
                         <?php foreach (array_filter($meta) as $label => $value): ?><li><strong><?= $label ?></strong><?= e($value) ?></li><?php endforeach ?>
                     </ul>
+                    <?php if ($has_form): ?>
+                    <h2>Register</h2>
+                    <?php render_form('register', $error, 'Thank you. You are registered, and we look forward to seeing you.') ?>
+                    <?php elseif ($register): ?>
+                    <p><a class="btn" href="<?= href($register) ?>">Register now</a></p>
+                    <?php elseif ($ev['registration']): ?>
+                    <p>Registration has closed.</p>
+                    <?php endif ?>
                 </div>
             </div>
         </div>

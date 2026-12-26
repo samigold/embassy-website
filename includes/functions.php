@@ -147,6 +147,7 @@ function event_card(array $ev): void
             <p><?= lines($ev['summary']) ?></p>
         </div>
         <p class="gathering__where"><?php if ($ev['image']): ?><img src="<?= e($ev['image']) ?>" alt="" loading="lazy"><?php endif ?><?= e($ev['location']) ?></p>
+        <?php if ($register = register_url($ev)): ?><p class="gathering__go"><a class="btn" href="<?= href($register) ?>">Register now</a></p><?php endif ?>
     </li>
     <?php
 }
@@ -154,12 +155,45 @@ function event_card(array $ev): void
 function social_links(): array
 {
     $links = [];
-    foreach (['facebook' => 'Facebook', 'twitter' => 'Twitter', 'instagram' => 'Instagram', 'youtube' => 'YouTube'] as $key => $label) {
+    foreach (['facebook' => 'Facebook', 'twitter' => 'Twitter', 'instagram' => 'Instagram', 'youtube' => 'YouTube', 'telegram' => 'Telegram', 'tiktok' => 'TikTok'] as $key => $label) {
         if (setting($key) !== '') {
             $links[$key] = [$label, setting($key)];
         }
     }
     return $links;
+}
+
+/** Where to register for an event, or '' when it has no registration or is over. */
+function register_url(array $ev): string
+{
+    if ($ev['until'] < date('Y-m-d')) {
+        return '';
+    }
+    return match ($ev['registration']) {
+        'form' => 'event.php?slug=' . rawurlencode($ev['slug']) . '#form',
+        'link' => $ev['register_link'],
+        default => '',
+    };
+}
+
+/** Site paths of an album's photos. */
+function photo_list(string $photos): array
+{
+    return array_values(array_filter(array_map('trim', explode("\n", $photos))));
+}
+
+/** Giving details with a copy button for each. */
+function account_list(array $accounts): void
+{
+    echo '<ul class="accounts">';
+    foreach ($accounts as $a): ?>
+        <li>
+            <h3><?= e($a['title']) ?></h3>
+            <p class="accounts__number"><span><?= e($a['number']) ?></span> <button type="button" class="btn" data-copy="<?= e($a['number']) ?>" aria-label="Copy <?= e($a['title']) ?> details">Copy</button></p>
+            <p><?= implode('<br>', array_filter([e($a['holder']), e($a['bank']), lines($a['details'])])) ?></p>
+        </li>
+    <?php endforeach;
+    echo '</ul>';
 }
 
 /** Pagination in the template's own style. */
@@ -181,4 +215,18 @@ function pagination(int $page, int $pages, string $url): void
         echo '<li><a class="pgn__next" href="' . e($url . ($page + 1)) . '">Next</a></li>';
     }
     echo '</ul></nav></div></div>';
+}
+
+/** Album covers linking to each album. */
+function album_list(array $albums): void
+{
+    echo '<ul class="albums">';
+    foreach ($albums as $a): $photos = photo_list($a['photos']) ?>
+        <li><a href="gallery.php?album=<?= $a['id'] ?>">
+            <img src="<?= e($photos[0]) ?>" alt="" loading="lazy">
+            <strong><?= e($a['title']) ?></strong>
+            <span><?= count($photos) ?> <?= count($photos) === 1 ? 'photo' : 'photos' ?></span>
+        </a></li>
+    <?php endforeach;
+    echo '</ul>';
 }

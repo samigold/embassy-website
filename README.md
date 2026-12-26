@@ -39,6 +39,8 @@ nginx ignores `.htaccess`. Either set the `EMBASSY_DATA_DIR` environment variabl
 
 - `includes/types.php`: what the admin can edit. Add a field here and to the database.
 - `includes/schema.sql`, `includes/seed.php`: the database and its first content.
+- `includes/migrations.php`: later changes to the database. They run by themselves on the first visit after an update. Add new ones at the end and raise `DB_VERSION` in `includes/db.php`.
+- `includes/forms.php`: the public forms and their questions.
 - `includes/header.php`, `includes/footer.php`: shared by every public page.
 - `admin/vendor/tinymce`: the text editor (TinyMCE 8, GPL 2 or later).
-- `css/site.css`: additions to the Hesed template's own styles.
+- `css/theme.css`: the look of the website. `css/site.css`: smaller additions to the Hesed template's own styles.

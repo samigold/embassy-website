@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+// The last number in migrations.php
+const DB_VERSION = 3;
+
 function db(): PDO
 {
     static $pdo = null;
@@ -16,27 +19,28 @@ function db(): PDO
     ]);
     $pdo->exec('PRAGMA busy_timeout = 5000');
 
-    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 1) {
-        // Take the write lock first, so two first visitors cannot both install.
+    $version = fn() => (int) $pdo->query('PRAGMA user_version')->fetchColumn();
+    if ($version() < DB_VERSION) {
+        // Take the write lock first, so two visitors cannot both install or upgrade.
         $pdo->exec('BEGIN IMMEDIATE');
         try {
-            if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 1) {
+            if ($version() < 1) {
                 $pdo->exec(file_get_contents(__DIR__ . '/schema.sql'));
                 require __DIR__ . '/seed.php';
                 seed_content($pdo);
                 $pdo->exec('PRAGMA user_version = 1');
+            }
+            foreach (require __DIR__ . '/migrations.php' as $number => $migrate) {
+                if ($version() < $number) {
+                    $migrate($pdo);
+                    $pdo->exec("PRAGMA user_version = $number");
+                }
             }
             $pdo->exec('COMMIT');
         } catch (Throwable $e) {
             $pdo->exec('ROLLBACK');
             throw $e;
         }
-    }
-    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 2) {
-        $verse = $pdo->prepare('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)');
-        $verse->execute(['verse_text', 'The name of the Lord is a strong tower: the righteous runneth into it, and is safe.']);
-        $verse->execute(['verse_ref', 'Proverbs 18:10 KJV']);
-        $pdo->exec('PRAGMA user_version = 2');
     }
     return $pdo;
 }
@@ -70,4 +74,13 @@ function update_row(string $table, int $id, array $data): void
 {
     $set = implode(', ', array_map(fn($c) => "$c = :$c", array_keys($data)));
     query("UPDATE $table SET $set WHERE id = :id", $data + ['id' => $id]);
+}
+
+/** Adds settings that do not exist yet; never replaces what the admin has saved. */
+function add_settings(PDO $pdo, array $settings): void
+{
+    $st = $pdo->prepare('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)');
+    foreach ($settings as $name => $value) {
+        $st->execute([$name, $value]);
+    }
 }

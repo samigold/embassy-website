@@ -72,7 +72,7 @@ function media_used_by(string $path): array
 {
     $used = [];
     foreach (content_types() as $table => $type) {
-        $cols = array_keys(array_filter($type['fields'], fn($f) => in_array($f[1], ['image', 'rich', 'url'], true)));
+        $cols = array_keys(array_filter($type['fields'], fn($f) => in_array($f[1], ['image', 'images', 'rich', 'url'], true)));
         foreach ($cols as $col) {
             foreach (rows("SELECT title FROM $table WHERE instr($col, ?) > 0", [$path]) as $r) {
                 $used[] = $r['title'];

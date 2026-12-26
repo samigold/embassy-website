@@ -27,9 +27,27 @@ admin_top('Dashboard');
         <?php if (!$messages): ?><p class="empty">Nothing yet. What people send through the website forms appears here.</p><?php endif ?>
         <ul class="plain">
             <?php foreach ($messages as $m): ?>
-            <li><a href="messages.php?id=<?= $m['id'] ?>"><?= e($m['name']) ?></a><?= $m['is_read'] ? '' : ' <span class="tag">New</span>' ?><small><?= e(ucfirst($m['form'])) ?> form, <?= date('M j, g:i A', $m['created_at']) ?></small></li>
+            <li><a href="messages.php?id=<?= $m['id'] ?>"><?= e($m['name']) ?></a><?= $m['is_read'] ? '' : ' <span class="tag">New</span>' ?><small><?= e(FORM_NAMES[$m['form']] ?? $m['form']) ?> form, <?= date('M j, g:i A', $m['created_at']) ?></small></li>
             <?php endforeach ?>
         </ul>
     </section>
 </div>
-<?php admin_bottom();
+<?php
+$any = fn(string $table) => row("SELECT id FROM $table LIMIT 1") !== null;
+$todo = array_filter([
+    'Introduce your pastor or church leader' => setting('leader_name') ? '' : 'settings.php#f-leader_name',
+    'Add your phone number and email' => setting('phone') && setting('email') ? '' : 'settings.php#f-email',
+    'Add your bank details for giving' => $any('accounts') ? '' : 'edit.php?type=accounts',
+    'Create a photo album' => $any('albums') ? '' : 'edit.php?type=albums',
+    'List your centres or branches' => $any('centres') ? '' : 'edit.php?type=centres',
+    'Add your Telegram or WhatsApp group' => setting('group_link') ? '' : 'settings.php#f-group_link',
+    'Add your social media links' => social_links() ? '' : 'settings.php#f-facebook',
+]);
+if ($todo): ?>
+<section class="todo">
+    <h2>Parts of the website still hidden</h2>
+    <p class="empty">Each one appears on the website as soon as you fill it in. Skip any you do not need.</p>
+    <ul class="plain"><?php foreach ($todo as $text => $url): ?><li><a href="<?= $url ?>"><?= $text ?></a></li><?php endforeach ?></ul>
+</section>
+<?php endif;
+admin_bottom();

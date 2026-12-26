@@ -1,38 +1,13 @@
-/* Additions to the Hesed template: photo slideshow, posts, YouTube icon. */
-.photo-slides {
-  display: flex;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  background: #121212;
-}
-.photo-slides__item {
-  flex: 0 0 100%;
-  margin: 0;
-  position: relative;
-  scroll-snap-align: start;
-}
-.photo-slides__item img {
-  display: block;
-  width: 100%;
-  height: 60vh;
-  object-fit: cover;
-}
-.photo-slides__item figcaption {
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  margin: 0;
-  padding: 6rem 4rem 2.4rem;
-  color: #ffffff;
-  font-style: normal;
-  background: linear-gradient(transparent, rgba(0, 0, 0, 0.75));
-}
-.photo-slides__nav { display: flex; justify-content: center; gap: 1.6rem; padding: 1.6rem; background: #ffffff; }
-.photo-slides__nav button { width: 48px; height: 48px; margin: 0; padding: 0; line-height: 1; display: grid; place-items: center; }
+/* Additions to the Hesed template: posts, live stream, extra icons. */
 .event-image img { width: 100%; }
 .social-list__icon--youtube::before {
   background-image: url(../images/icons/podcast/icon-youtube.svg);
+}
+.social-list__icon--telegram::before {
+  background-image: url(../images/icons/social/icon-telegram.svg);
+}
+.social-list__icon--tiktok::before {
+  background-image: url(../images/icons/social/icon-tiktok.svg);
 }
 .post-thumb { display: block; margin-bottom: 2.4rem; }
 .post-thumb img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
