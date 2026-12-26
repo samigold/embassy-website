@@ -125,7 +125,7 @@ function with_occurrence(array $ev, string $today): array
 function event_date_text(array $ev): string
 {
     if ($ev['repeats'] === 'weekly') {
-        return 'Every ' . date('l', strtotime($ev['start_date'])) . ' · Next: ' . date('F j, Y', strtotime($ev['date']));
+        return 'Every ' . date('l', strtotime($ev['start_date'])) . ', next on ' . date('F j, Y', strtotime($ev['date']));
     }
     return format_date($ev['start_date']) . ($ev['until'] > $ev['start_date'] ? ' – ' . format_date($ev['until']) : '');
 }
@@ -140,15 +140,14 @@ function event_card(array $ev): void
 {
     $url = 'event.php?slug=' . rawurlencode($ev['slug']);
     ?>
-    <div class="column events-list__item">
-        <h3 class="display-1 events-list__item-title"><a href="<?= e($url) ?>"><?= e($ev['title']) ?></a></h3>
-        <p><?= lines($ev['summary']) ?></p>
-        <ul class="events-list__meta">
-            <li class="events-list__meta-date"><?= e(event_date_text($ev)) ?></li>
-            <?php if ($t = event_time_text($ev)): ?><li class="events-list__meta-time"><?= e($t) ?></li><?php endif ?>
-            <?php if ($ev['location']): ?><li class="events-list__meta-location"><?= e($ev['location']) ?></li><?php endif ?>
-        </ul>
-    </div>
+    <li class="gathering">
+        <p class="gathering__when"><?= e(event_date_text($ev)) ?><?php if ($t = event_time_text($ev)): ?><br><?= e($t) ?><?php endif ?></p>
+        <div>
+            <h3><a href="<?= e($url) ?>"><?= e($ev['title']) ?></a></h3>
+            <p><?= lines($ev['summary']) ?></p>
+        </div>
+        <p class="gathering__where"><?php if ($ev['image']): ?><img src="<?= e($ev['image']) ?>" alt="" loading="lazy"><?php endif ?><?= e($ev['location']) ?></p>
+    </li>
     <?php
 }
 

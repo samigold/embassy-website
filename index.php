@@ -4,92 +4,84 @@ require __DIR__ . '/includes/bootstrap.php';
 $events = array_slice(load_events(true), 0, 4);
 $posts = rows('SELECT * FROM posts WHERE published = 1 AND post_date <= ? ORDER BY post_date DESC, id DESC LIMIT 2', [date('Y-m-d')]);
 $slides = rows("SELECT * FROM slides WHERE published = 1 AND image <> '' ORDER BY sort, id");
-$social = social_links();
+$services = rows('SELECT * FROM services WHERE published = 1 ORDER BY sort, id');
 $podcasts = array_filter([
-    'apple-podcast' => ['Apple Podcast', setting('apple_podcast')],
-    'spotify' => ['Spotify', setting('spotify')],
-    'soundcloud' => ['SoundCloud', setting('soundcloud')],
-    'youtube' => ['Youtube', setting('youtube')],
+    ['Apple Podcasts', setting('apple_podcast')],
+    ['Spotify', setting('spotify')],
+    ['SoundCloud', setting('soundcloud')],
+    ['YouTube', setting('youtube')],
 ], fn($p) => $p[1] !== '');
 
 $current = 'home';
 $page_description = setting('site_description');
 require __DIR__ . '/includes/header.php';
 ?>
-    <!-- hero -->
-    <section class="s-hero" data-parallax="scroll" data-image-src="<?= e(setting('hero_image')) ?>" data-natural-width="3000" data-natural-height="2000" data-position-y="center">
-        <div class="hero-left-bar"></div>
-        <div class="row hero-content">
-            <div class="column large-full hero-content__text">
-                <h1><?= lines(setting('hero_heading')) ?></h1>
-                <div class="hero-content__buttons">
-                    <a href="events.php" class="btn btn--stroke">Upcoming Events</a>
-                    <?php if (setting('welcome_link')): ?><a href="<?= href(setting('welcome_link')) ?>" class="btn btn--stroke">About Us</a><?php endif ?>
-                </div>
-            </div>
-        </div>
-        <?php if ($social): ?>
-        <ul class="hero-social">
-            <li class="hero-social__title">Follow Us</li>
-            <?php foreach ($social as [$label, $url]): ?><li><a href="<?= href($url) ?>"><?= $label ?></a></li><?php endforeach ?>
-        </ul>
-        <?php endif ?>
-        <div class="hero-scroll"><a href="#about" class="scroll-link smoothscroll">Scroll For More</a></div>
-    </section>
-
-    <!-- about -->
-    <section id="about" class="s-about">
-        <div class="row row-y-center about-content">
-            <div class="column large-half medium-full">
-                <h3 class="subhead"><?= e(setting('welcome_heading')) ?></h3>
-                <p class="lead"><?= lines(setting('welcome_text')) ?></p>
-                <?php if (setting('welcome_link')): ?><a href="<?= href(setting('welcome_link')) ?>" class="btn btn--primary btn--about">More About Us</a><?php endif ?>
-            </div>
-            <div class="column large-half medium-full">
-                <ul class="about-sched">
-                    <?php foreach (rows('SELECT * FROM services WHERE published = 1 ORDER BY sort, id') as $s): ?>
-                    <li><h4><?= e($s['title']) ?></h4><p><?= e($s['time']) ?><br><?= lines($s['location']) ?></p></li>
-                    <?php endforeach ?>
-                </ul>
+    <section class="hero">
+        <img class="hero__photo" src="<?= e(setting('hero_image')) ?>" alt="" fetchpriority="high">
+        <div class="hero__in">
+            <h1><?= lines(setting('hero_heading')) ?></h1>
+            <div class="hero__next">
+                <?php if ($services): ?>
+                <h2><?= e($services[0]['title']) ?></h2>
+                <p><?= e($services[0]['time']) ?></p>
+                <?php endif ?>
+                <a href="events.php" class="btn">Upcoming events</a>
             </div>
         </div>
     </section>
 
-    <!-- connect -->
-    <section class="s-connect">
-        <div class="row connect-content">
-            <?php foreach (['block1', 'block2'] as $b): if (!setting("{$b}_heading")) continue ?>
-            <div class="column large-half tab-full">
-                <h3 class="display-1"><?= e(setting("{$b}_heading")) ?></h3>
-                <p><?= lines(setting("{$b}_text")) ?></p>
-                <?php if (setting("{$b}_button")): ?><a href="<?= href(setting("{$b}_link")) ?>" class="btn btn--primary h-full-width"><?= e(setting("{$b}_button")) ?></a><?php endif ?>
-            </div>
+    <section id="about" class="band welcome">
+        <div class="welcome__text">
+            <h2 class="h4"><?= e(setting('welcome_heading')) ?></h2>
+            <p><?= lines(setting('welcome_text')) ?></p>
+            <?php if (setting('welcome_link')): ?><a href="<?= href(setting('welcome_link')) ?>" class="btn">More about us</a><?php endif ?>
+        </div>
+        <ul class="welcome__times">
+            <?php foreach ($services as $s): ?>
+            <li><h3><?= e($s['title']) ?></h3><p><strong><?= e($s['time']) ?></strong><br><?= lines($s['location']) ?></p></li>
             <?php endforeach ?>
-        </div>
+        </ul>
     </section>
 
-    <!-- events -->
-    <section class="s-events">
-        <div class="row events-header"><div class="column"><h2 class="subhead">Upcoming Events.</h2></div></div>
-        <?php if (!$events): ?><div class="row"><div class="column"><p>No upcoming events right now. Please check back soon.</p></div></div><?php endif ?>
-        <div class="row block-large-1-2 block-900-full events-list">
-            <?php foreach ($events as $ev) event_card($ev) ?>
-            <?php if (count($events) === 1 && $events[0]['image']): ?>
-            <div class="column events-list__item"><div class="event-image"><img src="<?= e($events[0]['image']) ?>" alt=""></div></div>
-            <?php endif ?>
-        </div>
-        <?php if ($posts): ?>
-        <div class="row events-header"><div class="column"><h2 class="subhead">Latest News.</h2></div></div>
-        <div class="row block-large-1-2 block-900-full events-list">
-            <?php foreach ($posts as $post): ?>
-            <div class="column events-list__item">
-                <h3 class="display-1 events-list__item-title"><a href="post.php?slug=<?= rawurlencode($post['slug']) ?>"><?= e($post['title']) ?></a></h3>
+    <?php if (setting('verse_text')): ?>
+    <section class="band verse">
+        <blockquote><p><?= lines(setting('verse_text')) ?></p><cite><?= e(setting('verse_ref')) ?></cite></blockquote>
+    </section>
+    <?php endif ?>
+
+    <section class="band">
+        <h2>Upcoming events</h2>
+        <?php if ($events): ?>
+        <ul class="gatherings"><?php foreach ($events as $ev) event_card($ev) ?></ul>
+        <?php else: ?>
+        <p>No upcoming events right now. Please check back soon.</p>
+        <?php endif ?>
+    </section>
+
+    <?php if ($posts): ?>
+    <section class="band">
+        <h2>Latest news</h2>
+        <div class="news">
+            <?php foreach ($posts as $post): $url = 'post.php?slug=' . rawurlencode($post['slug']) ?>
+            <article>
+                <?php if ($post['image']): ?><a class="post-thumb" href="<?= e($url) ?>" tabindex="-1" aria-hidden="true"><img src="<?= e($post['image']) ?>" alt="" loading="lazy"></a><?php endif ?>
+                <h3><a href="<?= e($url) ?>"><?= e($post['title']) ?></a></h3>
                 <p class="post-meta"><?= e(format_date($post['post_date'])) ?></p>
                 <p><?= lines($post['summary']) ?></p>
-            </div>
+            </article>
             <?php endforeach ?>
         </div>
-        <?php endif ?>
+    </section>
+    <?php endif ?>
+
+    <section class="band paths">
+        <?php foreach (['block1', 'block2'] as $b): if (!setting("{$b}_heading")) continue ?>
+        <div>
+            <h2><?= e(setting("{$b}_heading")) ?></h2>
+            <p><?= lines(setting("{$b}_text")) ?></p>
+            <?php if (setting("{$b}_button")): ?><a href="<?= href(setting("{$b}_link")) ?>" class="btn"><?= e(setting("{$b}_button")) ?></a><?php endif ?>
+        </div>
+        <?php endforeach ?>
     </section>
 
     <?php if ($slides): ?>
@@ -121,29 +113,20 @@ require __DIR__ . '/includes/header.php';
     <?php endif ?>
     <?php endif ?>
 
-    <!-- messages -->
-    <section class="s-series">
-        <div class="series-img" style="background-image: url('<?= e(str_replace(["'", '(', ')', '\\'], '', setting('messages_image'))) ?>');"></div>
-        <div class="row row-y-center series-content">
-            <div class="column large-half medium-full">
-                <h3 class="subhead">Messages</h3>
-                <h2><?= e(setting('messages_heading')) ?></h2>
-                <p><?= lines(setting('messages_text')) ?></p>
+    <section class="band words">
+        <?php if (setting('messages_image')): ?><img class="words__photo" src="<?= e(setting('messages_image')) ?>" alt="" loading="lazy"><?php endif ?>
+        <div>
+            <h2><?= e(setting('messages_heading')) ?></h2>
+            <p><?= lines(setting('messages_text')) ?></p>
+            <div class="words__links">
+                <?php if (setting('videos_link')): ?><a href="<?= href(setting('videos_link')) ?>" class="btn">Watch our videos</a><?php endif ?>
+                <?php if (setting('audio_link')): ?><a href="<?= href(setting('audio_link')) ?>" class="btn">Listen to messages</a><?php endif ?>
             </div>
-            <div class="column large-half medium-full">
-                <div class="series-content__buttons">
-                    <?php if (setting('videos_link')): ?><a href="<?= href(setting('videos_link')) ?>" class="btn btn--large h-full-width">Watch our Videos</a><?php endif ?>
-                    <?php if (setting('audio_link')): ?><a href="<?= href(setting('audio_link')) ?>" class="btn btn--large h-full-width">Listen To Messages</a><?php endif ?>
-                </div>
-                <?php if ($podcasts): ?>
-                <div class="series-content__subscribe">
-                    <p>Never miss a message. Subscribe to our YouTube and Podcast channels.</p>
-                    <ul class="series-content__subscribe-links">
-                        <?php foreach ($podcasts as $key => [$label, $url]): ?><li class="ss-<?= $key ?>"><a href="<?= href($url) ?>"><?= $label ?></a></li><?php endforeach ?>
-                    </ul>
-                </div>
-                <?php endif ?>
-            </div>
+            <?php if ($podcasts): ?>
+            <ul class="words__podcasts">
+                <?php foreach ($podcasts as [$label, $url]): ?><li><a href="<?= href($url) ?>"><?= $label ?></a></li><?php endforeach ?>
+            </ul>
+            <?php endif ?>
         </div>
     </section>
 <?php require __DIR__ . '/includes/footer.php';

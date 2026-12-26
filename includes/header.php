@@ -24,6 +24,7 @@ usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/main.css">
     <link rel="stylesheet" href="css/site.css">
+    <link rel="stylesheet" href="css/theme.css">
     <script src="js/modernizr.js"></script>
 
     <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -31,7 +32,7 @@ usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
     <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
     <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
     <link rel="manifest" href="site.webmanifest">
-    <meta name="theme-color" content="#ffffff">
+    <meta name="theme-color" content="#0b0605">
 </head>
 
 <body id="top">

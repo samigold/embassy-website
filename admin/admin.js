@@ -108,8 +108,8 @@
         // Store addresses relative to the website, not to /admin
         document_base_url: new URL('../', location.href).href,
         relative_urls: true,
-        content_css: ['css/base.css', 'css/main.css', 'css/site.css'],
-        content_style: 'html{font-size:8px} body{background:#fff;padding:24px;height:auto}',
+        content_css: ['css/base.css', 'css/main.css', 'css/site.css', 'css/theme.css'],
+        content_style: 'html{font-size:8px} body{padding:24px;height:auto}',
         style_formats: [
             { title: 'Paragraph', format: 'p' },
             { title: 'Large opening paragraph', block: 'p', classes: 'lead drop-cap' },

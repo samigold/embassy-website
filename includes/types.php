@@ -97,6 +97,8 @@ function setting_groups(): array
             'welcome_heading' => ['Welcome heading', 'text'],
             'welcome_text' => ['Welcome text', 'textarea'],
             'welcome_link' => ['"About us" link', 'url', $link],
+            'verse_text' => ['Verse', 'textarea', 'Shown large on the home page. Leave empty to hide.'],
+            'verse_ref' => ['Verse reference', 'text'],
             'block1_heading' => ['Left block heading', 'text', 'Leave empty to hide the block.'],
             'block1_text' => ['Left block text', 'textarea'],
             'block1_button' => ['Left block button', 'text'],

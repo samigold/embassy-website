@@ -32,6 +32,12 @@ function db(): PDO
             throw $e;
         }
     }
+    if ((int) $pdo->query('PRAGMA user_version')->fetchColumn() < 2) {
+        $verse = $pdo->prepare('INSERT OR IGNORE INTO settings (name, value) VALUES (?, ?)');
+        $verse->execute(['verse_text', 'The name of the Lord is a strong tower: the righteous runneth into it, and is safe.']);
+        $verse->execute(['verse_ref', 'Proverbs 18:10 KJV']);
+        $pdo->exec('PRAGMA user_version = 2');
+    }
     return $pdo;
 }
 

@@ -68,7 +68,6 @@
   background: #ffffff;
 }
 .live-button:hover, .live-button:focus { background: #97080d; color: #ffffff; }
-body:has(.live-button) .hero-scroll { display: none; }
 /* Keep "back to top" clear of the button */
 body:has(.live-button) .ss-go-top { bottom: 9rem; }
 .live-player { position: relative; aspect-ratio: 16 / 9; margin-bottom: 3.2rem; background: #000000; }

@@ -13,9 +13,11 @@ require __DIR__ . '/includes/header.php';
 page_header($page_title);
 ?>
     <section class="page-content">
-        <div class="row wide block-large-1-2 block-900-full events-list">
+        <?php if ($events): ?>
+        <div class="row"><div class="column"><ul class="gatherings">
             <?php foreach (array_slice($events, ($page - 1) * $per_page, $per_page) as $ev) event_card($ev) ?>
-        </div>
+        </ul></div></div>
+        <?php endif ?>
         <?php if (!$events): ?><div class="row"><div class="column"><p class="lead"><?= $past ? 'No past events.' : 'No upcoming events right now. Please check back soon.' ?></p></div></div><?php endif ?>
         <?php pagination($page, $pages, 'events.php?' . ($past ? 'past=1&' : '') . 'p=') ?>
         <?php if ($past): ?>
