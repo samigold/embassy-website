@@ -23,7 +23,7 @@ function content_types(): array
             'in_menu' => ['Show in the top menu', 'check'],
             'in_footer' => ['Show in the footer links', 'check'],
             'menu_label' => ['Menu name', 'text', 'A shorter name for the menu. Leave empty to use the title.'],
-            'sort' => ['Menu position', 'number', 'Lower numbers come first. Events sits at 20 and News at 30.'],
+            'sort' => ['Menu position', 'number', 'Lower numbers come first. Events sits at 20, Live at 25 and News at 30.'],
             'slug' => $slug,
             'description' => ['Search description', 'text', 'One sentence that search engines can show.'],
         ]],
@@ -120,6 +120,9 @@ function setting_groups(): array
             'spotify' => ['Spotify', 'url'],
             'soundcloud' => ['SoundCloud', 'url'],
         ],
+        'Live stream' => [
+            'youtube_channel_id' => ['YouTube channel ID', 'channel', 'Starts with UC. Find it signed in to YouTube at youtube.com/account_advanced. It adds a Live page to the menu.'],
+        ],
         'Forms' => [
             'notify_email' => ['Email new messages to', 'email', 'Messages are always kept under Messages. This also sends a copy, if your web host can send email.'],
             'ministries' => ['Ministries to volunteer for', 'textarea', 'One per line. These are the choices on the volunteer form.'],
@@ -157,6 +160,10 @@ function read_fields(array $fields, array $required): array
                 break;
             case 'email':
                 $bad = $v !== '' && !filter_var($v, FILTER_VALIDATE_EMAIL) ? 'is not a valid email address' : null;
+                break;
+            case 'channel':
+                $v = preg_match('~(?:^|/channel/)(UC[\w-]{22})(?![\w-])~', $v, $m) ? $m[1] : $v;
+                $bad = $v !== '' && !preg_match('/^UC[\w-]{22}$/', $v) ? 'should start with UC and be 24 characters long' : null;
                 break;
             case 'url':
                 if (preg_match('~^(www\.|[a-z0-9-]+\.(com|org|net|ng)(/|$))~i', $v)) {

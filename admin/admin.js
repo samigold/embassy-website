@@ -24,7 +24,7 @@
     // Show progress and block a second submit (after this tick, so the clicked button is still sent)
     document.addEventListener('submit', e => {
         const b = e.submitter;
-        if (b && !e.defaultPrevented) setTimeout(() => { b.disabled = true; if (b.classList.contains('primary')) b.textContent = 'Saving…'; });
+        if (b && !e.defaultPrevented) setTimeout(() => { b.disabled = true; if (b.classList.contains('primary')) b.textContent = b.dataset.busy || 'Saving…'; });
     });
 
     document.addEventListener('click', e => {

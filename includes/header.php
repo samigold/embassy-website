@@ -5,6 +5,9 @@ $menu = [[0, 'home', 'Home', 'index.php'], [20, 'events', 'Events', 'events.php'
 if (row('SELECT id FROM posts WHERE published = 1 AND post_date <= ? LIMIT 1', [date('Y-m-d')])) {
     $menu[] = [30, 'news', 'News', 'posts.php'];
 }
+if (is_live() || setting('youtube_channel_id') !== '') {
+    $menu[] = [25, 'live', is_live() ? 'Live now' : 'Live', 'live.php'];
+}
 foreach (rows('SELECT * FROM pages WHERE published = 1 AND in_menu = 1') as $p) {
     $menu[] = [$p['sort'], $p['slug'], $p['menu_label'] ?: $p['title'], 'page.php?slug=' . rawurlencode($p['slug'])];
 }
@@ -50,3 +53,4 @@ usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
         </nav>
         <a class="header-menu-toggle" href="#0"><span>Menu</span></a>
     </header>
+    <?php if (is_live() && $current !== 'live'): ?><a class="live-button" href="live.php">Watch Live</a><?php endif ?>

@@ -8,6 +8,7 @@ admin_top('Dashboard');
 <h1>Welcome, <?= e($admin['username']) ?></h1>
 <p class="quick">
     <a class="button primary" href="edit.php?type=events">Add event</a>
+    <a class="button" href="live.php"><?= is_live() ? 'You are live' : 'Go live' ?></a>
     <a class="button" href="edit.php?type=posts">Write post</a>
     <a class="button" href="edit.php?type=pages">Add page</a>
 </p>

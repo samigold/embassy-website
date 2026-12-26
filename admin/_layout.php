@@ -30,6 +30,7 @@ function admin_top(string $title, string $current = ''): void
         <a href="list.php?type=<?= $key ?>"<?= $current === $key ? ' aria-current="page"' : '' ?>><?= $type['many'] ?></a>
         <?php endforeach ?>
         <hr>
+        <a href="live.php"<?= $current === 'live' ? ' aria-current="page"' : '' ?>>Live<?= is_live() ? ' <b>On</b>' : '' ?></a>
         <a href="media.php"<?= $current === 'media' ? ' aria-current="page"' : '' ?>>Photos &amp; files</a>
         <a href="messages.php"<?= $current === 'messages' ? ' aria-current="page"' : '' ?>>Messages<?= $unread ? " <b>$unread</b>" : '' ?></a>
         <a href="settings.php"<?= $current === 'settings' ? ' aria-current="page"' : '' ?>>Settings</a>

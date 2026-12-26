@@ -14,3 +14,4 @@ ini_set('log_errors', '1');
 require __DIR__ . '/db.php';
 require __DIR__ . '/functions.php';
 require __DIR__ . '/auth.php';
+require __DIR__ . '/live.php';
