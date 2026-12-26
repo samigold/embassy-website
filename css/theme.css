@@ -1,5 +1,7 @@
 /*
- * Embassy of God look: a dark room with ember light, large quiet serif type.
+ * Embassy of God look: a dark hall lit by the church's own stage, an orange
+ * panel wall with violet light strips. The wall opens inner pages and carries
+ * the pillars on the home page; everything around it stays quiet.
  * Loaded after the Hesed template, which still provides the grid and layout.
  */
 @import url("https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..600;1,6..96,400..600&family=Instrument+Sans:wght@400..600&display=swap");
@@ -11,6 +13,11 @@
   --amber: #fb9a45;
   --ivory: #f8efe4;
   --ash: #bfaea1;
+  --panel: #c8430e;
+  --panel-deep: #8f300c;
+  --wood: #5b2c14;
+  --strip: #a99aff;
+  --strip-glow: rgba(116, 84, 255, 0.55);
   --line: rgba(248, 239, 228, 0.18);
   --display: "Bodoni Moda", "Lora", serif;
   --text: "Instrument Sans", "Open Sans", sans-serif;
@@ -87,15 +94,31 @@ th, td { border-color: var(--line); }
 .header-nav { font-family: var(--text); font-size: 1.6rem; letter-spacing: 0; text-transform: none; }
 .header-nav li { margin: 0 0 0 2.8rem; }
 .header-nav a, .header-nav .current a { color: var(--ivory); }
-.header-nav .current a { text-decoration: underline; text-decoration-color: var(--amber); text-underline-offset: .7rem; }
+.header-nav .current a { text-decoration: underline; text-decoration-color: var(--strip); text-decoration-thickness: 2px; text-underline-offset: .7rem; }
 
 /* ---- Inner page header ---- */
 .page-header { min-height: 0; padding: 30rem var(--gutter) 6rem; text-align: left; background-color: var(--coal); }
 .page-header::before { background: linear-gradient(to top, var(--night) 0%, rgba(74, 24, 8, 0.62) 50%, rgba(11, 6, 5, 0.82) 100%); opacity: 1; }
-.page-header .gradient-overlay { display: none; }
+.page-header--wall { position: relative; overflow: hidden; isolation: isolate; background: var(--night); }
+.page-header--wall { padding-top: 36rem; }
+/* The floor in front of the wall falls into the dark. */
+.page-header--wall::before { z-index: -1; opacity: 1; background: linear-gradient(to top, var(--night), transparent 45%); }
+/* The stage wall, seen from the left side of the hall. */
+.page-header--wall::after {
+  content: ""; position: absolute; z-index: -2; inset: calc(9rem + 8vw) -12% 0 34%;
+  --p: clamp(9rem, 11vw, 17rem);
+  transform: perspective(110rem) rotateY(-16deg); transform-origin: left bottom;
+  border-top: 2px solid var(--strip); border-left: 2px solid var(--strip);
+  box-shadow: 0 0 2.4rem var(--strip-glow);
+  background:
+    repeating-linear-gradient(90deg, transparent 0 calc(2 * var(--p) - 1.6rem), var(--strip-glow) calc(2 * var(--p) - 2px), var(--strip) calc(2 * var(--p) - 2px) calc(2 * var(--p))),
+    repeating-linear-gradient(90deg, transparent 0 calc(var(--p) - 2px), rgba(20, 6, 2, 0.6) calc(var(--p) - 2px) var(--p)),
+    repeating-linear-gradient(180deg, transparent 0 calc(var(--p) - 2px), rgba(20, 6, 2, 0.6) calc(var(--p) - 2px) var(--p)),
+    linear-gradient(90deg, var(--panel), var(--panel-deep) 48%, var(--wood) 80%);
+}
 .page-header .row { width: 100%; max-width: 1080px; margin-left: auto; margin-right: auto; }
-.page-header h1 { font-size: clamp(4.8rem, 8vw, 10.4rem); font-weight: 400; margin-bottom: 0; }
-.page-content { padding-top: 7rem; padding-bottom: 14rem; background: radial-gradient(closest-side, rgba(232, 80, 26, 0.22), transparent) right -45rem bottom / 90rem 70rem no-repeat, var(--night); }
+.page-header h1 { font-size: clamp(4.8rem, 8vw, 10.4rem); font-weight: 400; margin-bottom: 0; color: var(--ivory); }
+.page-content { padding-top: 7rem; padding-bottom: 14rem; background: var(--night); }
 .block-list h6, .block-list h4 { margin-bottom: 1.2rem; }
 .block-list__title-with-num { padding-left: 0; }
 .block-list__title-with-num::before { content: none; }
@@ -164,7 +187,8 @@ input:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var
 .welcome__times p { font-size: 1.6rem; margin: 0; }
 .welcome__times p strong { font-weight: 500; color: var(--amber); }
 
-.verse { background: radial-gradient(closest-side, rgba(232, 80, 26, 0.8), rgba(150, 40, 8, 0.35) 50%, transparent) -45vw 50% / 90vw 100% no-repeat, var(--night); }
+/* Light falling from the wall above. */
+.verse { background: radial-gradient(75% 70% at 50% 0, rgba(200, 67, 14, 0.62), rgba(120, 36, 8, 0.26) 55%, transparent) no-repeat, var(--night); }
 .verse blockquote { margin: 0 0 0 auto; padding: 0; max-width: 100rem; width: 74%; }
 .verse blockquote p { font-size: clamp(3.4rem, 5.2vw, 7.2rem); line-height: 1.12; letter-spacing: -0.01em; margin-bottom: 3rem; }
 .verse cite { font-size: 1.8rem; color: var(--ivory); }
@@ -185,7 +209,7 @@ input:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var
 .news { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5rem 6rem; }
 .news h3 { font-size: 3rem; margin: 0 0 1rem; }
 
-.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr)); gap: 7rem clamp(4rem, 9vw, 14rem); background: linear-gradient(to bottom, var(--night), #3b0d11 45%, var(--night)); }
+.paths { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(34rem, 100%), 1fr)); gap: 7rem clamp(4rem, 9vw, 14rem); }
 .paths > :nth-child(2) { margin-top: clamp(0rem, 8vw, 12rem); }
 .paths p { margin-bottom: 3.2rem; }
 
@@ -198,7 +222,7 @@ input:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var
 /* ---- Social, footer ---- */
 .s-social { background: var(--night); }
 .social-list__text { font-family: var(--text); font-size: 1.7rem; font-weight: 500; letter-spacing: 0; text-transform: none; }
-.s-footer { background: radial-gradient(70rem 40rem at 100% 100%, rgba(232, 80, 26, 0.28), transparent 70%), var(--night); border-top: 1px solid var(--line); }
+.s-footer { background: var(--night); border-top: 1px solid var(--line); }
 .s-footer, .s-footer p, .s-footer a:not(.btn), .s-footer span { font-family: var(--text); color: var(--ash); font-size: 1.6rem; }
 .s-footer a:not(.btn):hover { color: var(--amber); }
 .s-footer h4 { color: var(--ivory); font-size: 2.4rem; }
@@ -215,14 +239,28 @@ input:-webkit-autofill, textarea:-webkit-autofill { -webkit-text-fill-color: var
 .leader__bio { font-size: 2.1rem; color: var(--ivory); }
 .leader summary { display: inline-block; cursor: pointer; padding: .8rem 0; color: var(--amber); }
 .leader details { margin-bottom: 2.4rem; }
-.pillars { grid-column: 1 / -1; list-style: none; margin: 4rem 0 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 2rem 4rem; }
-.pillars li { padding: 0; font-family: var(--display); font-size: clamp(2.6rem, 3.4vw, 4.4rem); line-height: 1.15; color: var(--amber); }
+.pillars { list-style: none; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(20rem, 1fr)); align-items: end; overflow: hidden; }
+.pillars li {
+  --tone: var(--panel);
+  display: flex; align-items: flex-end; min-height: clamp(34rem, 40vw, 62rem); margin: 0; padding: 3rem 2.4rem;
+  font-family: var(--display); font-size: clamp(2.8rem, 3.6vw, 6.4rem); line-height: 1.05; overflow-wrap: anywhere; letter-spacing: -0.02em; color: var(--ivory);
+  border-top: 2px solid var(--strip); border-left: 2px solid var(--strip);
+  box-shadow: 0 0 2.4rem var(--strip-glow);
+  background:
+    linear-gradient(90deg, var(--strip-glow), transparent 1.6rem),
+    repeating-linear-gradient(0deg, transparent 0 calc(33.33% - 2px), rgba(20, 6, 2, 0.55) calc(33.33% - 2px) 33.33%),
+    radial-gradient(120% 90% at 50% 0, rgba(255, 150, 70, 0.32), transparent 70%),
+    var(--tone);
+}
+/* The real wall steps up and darkens to bare wood towards one side. */
+.pillars li:nth-child(even) { min-height: clamp(38rem, 44vw, 68rem); }
+.pillars li:nth-child(3n) { --tone: var(--panel-deep); }
+.pillars li:nth-child(4n) { --tone: var(--wood); }
 .band__more { margin: 4rem 0 0; }
 .band + .invite { padding-top: 0; }
 .invite { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 2rem 6rem; }
 .invite h2 { margin: 0; max-width: 18em; }
 .invite .btn { margin: 0; }
-.give { background: radial-gradient(closest-side, rgba(232, 80, 26, 0.6), rgba(150, 40, 8, 0.28) 50%, transparent) 55vw 50% / 90vw 110% no-repeat; }
 .give__text { max-width: 62rem; font-size: 2rem; color: var(--ivory); margin-bottom: 5rem; }
 .accounts, .centres, .albums, .photos { list-style: none; margin: 0 0 5rem; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(30rem, 100%), 1fr)); gap: 5rem 5rem; }
 .accounts li, .centres li, .albums li, .photos li { padding: 0; min-width: 0; }
@@ -248,6 +286,7 @@ input[type="number"], input[type="number"]:focus { color: var(--ivory); font-fam
 
 @media (max-width: 1100px) and (min-width: 801px) {
   .header-nav li { margin-left: 1.6rem; }
+  .pillars li { padding: 2.4rem 1.4rem; font-size: 3.2vw; }
 }
 @media (max-width: 800px) {
   .header-nav-wrap { right: 0; background: var(--night); }
@@ -256,6 +295,9 @@ input[type="number"], input[type="number"]:focus { color: var(--ivory); font-fam
   .header-nav-wrap .header-nav li a { line-height: 1.4; }
   .page-header { padding: 22rem 0 4rem; }
   .pillars { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .pillars li, .pillars li:nth-child(even) { min-height: 22rem; padding: 1.8rem 1.4rem; font-size: min(7.4vw, 4.4rem); }
+  .page-header--wall { padding-top: 24rem; }
+  .page-header--wall::after { inset: 12rem -40% 0 30%; }
   .hero__in, .welcome, .gathering, .words, .news { grid-template-columns: minmax(0, 1fr); }
   .hero__photo { object-position: 52% 0; }
   .hero__in { gap: 2.4rem; padding-bottom: 4rem; }
@@ -264,7 +306,8 @@ input[type="number"], input[type="number"]:focus { color: var(--ivory); font-fam
   .leader, .contact, .gathering__go { grid-template-columns: minmax(0, 1fr); grid-column: auto; }
   .welcome__text, .welcome__times { grid-column: 1; grid-row: auto; }
   .verse blockquote { width: 100%; }
-  .verse { background: radial-gradient(closest-side, rgba(232, 80, 26, 0.8), rgba(150, 40, 8, 0.35) 50%, transparent) -80vw 50% / 160vw 100% no-repeat, var(--night); }
   .gathering { gap: 1.2rem; }
   .words__photo { aspect-ratio: 4 / 3; object-position: 60% 20%; }
 }
+
+:focus-visible { outline: 3px solid var(--strip) !important; outline-offset: 3px; }

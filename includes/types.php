@@ -16,7 +16,7 @@ function content_types(): array
         'pages' => ['one' => 'page', 'many' => 'Pages', 'view' => 'page.php', 'order' => 'sort, title', 'column' => ['Shown in', fn($r) => implode(', ', array_filter([$r['in_menu'] ? 'Menu' : '', $r['in_footer'] ? 'Footer' : '']))], 'fields' => [
             'title' => ['Title', 'text'],
             'body' => ['Content', 'rich'],
-            'image' => ['Header image', 'image', 'The wide photo behind the page title.'],
+            'image' => ['Header image', 'image', 'A wide photo behind the page title. Leave empty to show the stage wall.'],
             'form' => ['Form on this page', 'select', 'What people send appears under Messages.', ['' => 'None', 'contact' => 'Contact form', 'connect' => 'Connect group form', 'volunteer' => 'Volunteer form', 'partner' => 'Partnership form']],
             'show_team' => ['Show the team on this page', 'check'],
             'published' => $published,

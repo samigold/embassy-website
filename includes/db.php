@@ -2,7 +2,7 @@
 declare(strict_types=1);
 
 // The last number in migrations.php
-const DB_VERSION = 3;
+const DB_VERSION = 4;
 
 function db(): PDO
 {

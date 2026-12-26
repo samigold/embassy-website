@@ -6,13 +6,12 @@ function seed_content(PDO $pdo): void
 {
     $venue = 'Cenon Pavilion 181 Bakori Road, PW, Opp Allington Hotel, Kubwa, Abuja.';
     $body = fn(string $name) => file_get_contents(__DIR__ . "/seed/$name.html");
-    $bg = fn(string $name) => "images/header-bgs/$name-header-bg-2000.jpg";
 
     $pages = [
-        ['title' => 'We Are Embassy of God', 'menu_label' => 'About', 'slug' => 'about', 'body' => $body('about'), 'image' => $bg('about'), 'show_team' => 1, 'in_menu' => 1, 'in_footer' => 1, 'sort' => 10],
-        ['title' => 'Join the Team', 'menu_label' => 'Volunteer', 'slug' => 'volunteer', 'body' => $body('volunteer'), 'image' => $bg('volunteer'), 'form' => 'volunteer', 'in_footer' => 1, 'sort' => 12],
-        ['title' => 'Connect Groups', 'menu_label' => '', 'slug' => 'connect-group', 'body' => $body('connect-group'), 'image' => $bg('connect'), 'form' => 'connect', 'in_footer' => 1, 'sort' => 14],
-        ['title' => 'Contact Us', 'menu_label' => 'Contact', 'slug' => 'contact', 'body' => $body('contact'), 'image' => $bg('contact'), 'form' => 'contact', 'in_menu' => 1, 'in_footer' => 1, 'sort' => 40],
+        ['title' => 'We Are Embassy of God', 'menu_label' => 'About', 'slug' => 'about', 'body' => $body('about'), 'image' => '', 'show_team' => 1, 'in_menu' => 1, 'in_footer' => 1, 'sort' => 10],
+        ['title' => 'Join the Team', 'menu_label' => 'Volunteer', 'slug' => 'volunteer', 'body' => $body('volunteer'), 'image' => '', 'form' => 'volunteer', 'in_footer' => 1, 'sort' => 12],
+        ['title' => 'Connect Groups', 'menu_label' => '', 'slug' => 'connect-group', 'body' => $body('connect-group'), 'image' => '', 'form' => 'connect', 'in_footer' => 1, 'sort' => 14],
+        ['title' => 'Contact Us', 'menu_label' => 'Contact', 'slug' => 'contact', 'body' => $body('contact'), 'image' => '', 'form' => 'contact', 'in_menu' => 1, 'in_footer' => 1, 'sort' => 40],
     ];
     foreach ($pages as $p) {
         insert_row($pdo, 'pages', $p);

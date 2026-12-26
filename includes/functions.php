@@ -65,10 +65,10 @@ function item_or_404(string $table): array
 
 function page_header(string $title, string $image = ''): void
 {
-    $image = $image ?: 'images/header-bgs/events-header-bg-2000.jpg';
+    // Without a photo, the page opens on the church's stage wall, drawn in theme.css.
+    $style = $image ? ' style="background-image: url(\'' . e(str_replace(["'", '(', ')', '\\'], '', $image)) . '\')"' : '';
     ?>
-    <section class="page-header" style="background-image: url('<?= e(str_replace(["'", '(', ')', '\\'], '', $image)) ?>')">
-        <div class="gradient-overlay"></div>
+    <section class="page-header<?= $image ? '' : ' page-header--wall' ?>"<?= $style ?>>
         <div class="row page-header__content">
             <div class="column"><h1><?= e($title) ?></h1></div>
         </div>

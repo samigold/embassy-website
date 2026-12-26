@@ -54,4 +54,8 @@ return [
         // Only if the button still goes where the site first sent it.
         $pdo->exec("UPDATE settings SET value = 'page.php?slug=partner' WHERE name = 'block1_link' AND value = 'page.php?slug=volunteer'");
     },
+    4 => function (PDO $pdo): void {
+        // The template's stock header photos give way to the stage wall. Photos the admin chose stay.
+        $pdo->exec("UPDATE pages SET image = '' WHERE image LIKE 'images/header-bgs/%-header-bg-2000.jpg'");
+    },
 ];

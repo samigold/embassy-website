@@ -85,8 +85,9 @@ require __DIR__ . '/includes/header.php';
             <li><h3><?= e($s['title']) ?></h3><p><strong><?= e($s['time']) ?></strong><br><?= lines($s['location']) ?></p></li>
             <?php endforeach ?>
         </ul>
-        <?php if ($pillars): ?><ul class="pillars"><?php foreach ($pillars as $p): ?><li><?= e($p) ?></li><?php endforeach ?></ul><?php endif ?>
     </section>
+
+    <?php if ($pillars): ?><ul class="pillars" aria-label="What we stand for"><?php foreach ($pillars as $p): ?><li><?= e($p) ?></li><?php endforeach ?></ul><?php endif ?>
 
     <?php if (setting('verse_text')): ?>
     <section class="band verse">
