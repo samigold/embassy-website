@@ -1,0 +1,10 @@
+<?php
+// Team members as they stood on the old about.html.
+return [
+    ['title' => 'Jonathan Doe', 'position' => 'Lead Pastor', 'image' => 'images/avatars/user-01.jpg', 'sort' => 10, 'bio' => 'Laudantium cumque pariatur doloribus et molestias. Natus et voluptas consequuntur quo. Ut eos neque nostrum fugiat impedit. Deserunt qui vitae quidem. Aut laudantium veniam omnis sed ullam quo.'],
+    ['title' => 'Jane Doe', 'position' => 'Lead Pastor', 'image' => 'images/avatars/user-02.jpg', 'sort' => 20, 'bio' => 'Earum quia in. Sed deleniti sit aut molestiae eum consequatur quidem. Non beatae molestias eveniet repellendus doloribus odio sit nihil. Est labore a praesentium esse quisquam. Cumque ut omnis.'],
+    ['title' => 'Charles Spurgeon', 'position' => 'Associate Pastor', 'image' => 'images/avatars/user-03.jpg', 'sort' => 30, 'bio' => 'Quia cum tenetur et sequi eum molestiae expedita. Eum consectetur ut unde nam voluptatibus rerum impedit error tenetur. Temporibus sed est. Et magni modi illo accusamus. Et pariatur quis maxime.'],
+    ['title' => 'Martin Luther', 'position' => 'Associate Pastor', 'image' => 'images/avatars/user-04.jpg', 'sort' => 40, 'bio' => 'Cupiditate amet laboriosam ratione at et veritatis quo et explicabo. Illum nostrum voluptatem dignissimos laudantium. Et veniam qui. Pariatur totam maiores. Quis et consequatur eum nesciunt rerum.'],
+    ['title' => 'John Wesley', 'position' => 'Youth Pastor', 'image' => 'images/avatars/user-05.jpg', 'sort' => 50, 'bio' => 'Est voluptatem sequi debitis sunt et rerum. Officia possimus dolorum optio quis ducimus. Quo asperiores laudantium voluptatum numquam possimus. Saepe blanditiis voluptatem natus optio.'],
+    ['title' => 'Aimee Semple McPherson', 'position' => 'Kids Church Director', 'image' => 'images/avatars/user-06.jpg', 'sort' => 60, 'bio' => 'Laudantium cumque pariatur doloribus et molestias. Natus et voluptas consequuntur quo. Ut eos neque nostrum fugiat impedit. Deserunt qui vitae quidem. Aut laudantium veniam omnis sed ullam quo.'],
+];

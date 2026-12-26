@@ -1,0 +1,5 @@
+# Live content: created on the server, never overwritten by a deploy
+/data/*
+!/data/.htaccess
+/uploads/*
+!/uploads/.htaccess
