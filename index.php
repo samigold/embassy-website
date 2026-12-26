@@ -1,287 +1,149 @@
-    <?php include 'header.php';?>
-    <!-- hero
-    ================================================== -->
-    <section class="s-hero" data-parallax="scroll" data-image-src="images/hero-bg-3000.jpg" data-natural-width=3000 data-natural-height=2000 data-position-y=center>
+<?php
+require __DIR__ . '/includes/bootstrap.php';
 
+$events = array_slice(load_events(true), 0, 4);
+$posts = rows('SELECT * FROM posts WHERE published = 1 AND post_date <= ? ORDER BY post_date DESC, id DESC LIMIT 2', [date('Y-m-d')]);
+$slides = rows("SELECT * FROM slides WHERE published = 1 AND image <> '' ORDER BY sort, id");
+$social = social_links();
+$podcasts = array_filter([
+    'apple-podcast' => ['Apple Podcast', setting('apple_podcast')],
+    'spotify' => ['Spotify', setting('spotify')],
+    'soundcloud' => ['SoundCloud', setting('soundcloud')],
+    'youtube' => ['Youtube', setting('youtube')],
+], fn($p) => $p[1] !== '');
+
+$current = 'home';
+$page_description = setting('site_description');
+require __DIR__ . '/includes/header.php';
+?>
+    <!-- hero -->
+    <section class="s-hero" data-parallax="scroll" data-image-src="<?= e(setting('hero_image')) ?>" data-natural-width="3000" data-natural-height="2000" data-position-y="center">
         <div class="hero-left-bar"></div>
-
         <div class="row hero-content">
-
             <div class="column large-full hero-content__text">
-                <h1>
-                    We Exist To <br>
-                    Honor God And <br>
-                    Make Disciples
-                </h1>
-
+                <h1><?= lines(setting('hero_heading')) ?></h1>
                 <div class="hero-content__buttons">
                     <a href="events.php" class="btn btn--stroke">Upcoming Events</a>
-                    <a href="about.php" class="btn btn--stroke">About Us</a>
+                    <?php if (setting('welcome_link')): ?><a href="<?= href(setting('welcome_link')) ?>" class="btn btn--stroke">About Us</a><?php endif ?>
                 </div>
-            </div> <!-- end hero-content__text -->
-
-        </div> <!-- end hero-content -->
-
+            </div>
+        </div>
+        <?php if ($social): ?>
         <ul class="hero-social">
             <li class="hero-social__title">Follow Us</li>
-            <li>
-                <a href="#0" title="">Facebook</a>
-            </li>
-            <li>
-                <a href="#0" title="">YouTube</a>
-            </li>
-            <li>
-                <a href="#0" title="">Instagram</a>
-            </li>
-        </ul> <!-- end hero-social -->
+            <?php foreach ($social as [$label, $url]): ?><li><a href="<?= href($url) ?>"><?= $label ?></a></li><?php endforeach ?>
+        </ul>
+        <?php endif ?>
+        <div class="hero-scroll"><a href="#about" class="scroll-link smoothscroll">Scroll For More</a></div>
+    </section>
 
-        <div class="hero-scroll">
-            <a href="#about" class="scroll-link smoothscroll">
-                Scroll For More
-            </a>
-        </div> <!-- end hero-scroll -->
-
-    </section> <!-- end s-hero -->
-
-
-    <!-- about
-    ================================================== -->
+    <!-- about -->
     <section id="about" class="s-about">
-
         <div class="row row-y-center about-content">
-
             <div class="column large-half medium-full">
-                <h3 class="subhead">Welcome to Embassy of God</h3>
-                <p class="lead">
-                Vero autem et officiis officia sint in odio in iusto. 
-                Blanditiis tempore ipsa saepe quaerat quas sed. Ut velit 
-                necessitatibus est repellat sunt quia fuga doloremque. 
-                Nostrum et ut optio suscipit eos quisquam et. Nulla molestiae 
-                voluptates hic et accusantium occaecati recusandae veniam cum.
-                </p>
-                <a href="about.php" class="btn btn--primary btn--about">More About Us</a>
+                <h3 class="subhead"><?= e(setting('welcome_heading')) ?></h3>
+                <p class="lead"><?= lines(setting('welcome_text')) ?></p>
+                <?php if (setting('welcome_link')): ?><a href="<?= href(setting('welcome_link')) ?>" class="btn btn--primary btn--about">More About Us</a><?php endif ?>
             </div>
-
             <div class="column large-half medium-full">
                 <ul class="about-sched">
-                    <li>
-                        <h4>Boiling Point Revival Service</h4>
-                        <p>
-                        Sunday - 4:00 PM <br>
-                        Cenon Pavilion 181 Bakori Road, PW, Opp Allington Hotel, Kubwa, Abuja.
-                        </p>
-                    </li>
-                    <li>
-                        <h4>12hours Prayer Meeting</h4>
-                        <p>
-                        Friday - 8:00 PM <br>
-                        Cenon Pavilion 181 Bakori Road, PW, Opp Allington Hotel, Kubwa, Abuja.
-                        </p>
-                    </li>
-                </ul> <!-- end about-sched-->
-            </div>
-
-        </div> <!-- end about-content -->
-
-    </section> <!-- end s-about -->
-
-
-    <!-- connect
-    ================================================== -->
-    <section class="s-connect">
-
-        <div class="row connect-content">
-            <div class="column large-half tab-full">
-                <h3 class="display-1">Partner With Us.</h3>
-                <p>
-                Delectus distinctio fuga commodi quod temporibus consequatur. 
-                Voluptatem dolor vel impedit. Totam ut vel nihil ab. Nostrum ipsa 
-                necessitatibus. Iste voluptatibus qui velit et voluptatem laudantium 
-                et explicabo. Dignissimos ut voluptatum laboriosam nisi fugiat.
-                Nulla dolores voluptate sit unde in doloribus est. Eveniet qui et 
-                quia pariatur consequatur officia facere aut.
-                </p>
-
-                <a href="volunteer.html" class="btn btn--primary h-full-width">I'm Interested</a>
-            </div>
-            <div class="column large-half tab-full">
-                <h3 class="display-1">Become a member.</h3>
-                <p>
-                Officia earum at quia recusandae. Tempora beatae est 
-                aliquam fugiat sed et. Exercitationem vitae molestiae 
-                officia eos aut id ad. Et exercitationem quae perspiciatis 
-                mollitia. Laborum quasi inventore eaque quia non.
-                Ipsa dignissimos ipsum nisi qui eos et iste magnam. Aut dolorum 
-                mollitia illum. Iste iure similique nobis fuga est amet. 
-                </p>
-
-                <a href="connect-group.html" class="btn btn--primary h-full-width">Learn More</a>
-            </div>
-        </div> <!-- end connect-content  -->
-
-    </section> <!-- end s-connect -->
-
-        <!-- ============================================-->
-      <!-- <section> begin ============================-->
-      <section class="text-center py-8" id="cta-2">
-
-
-    <!-- events
-    ================================================== -->
-    <section class="s-events">
-
-        <div class="row events-header">
-            <div class="column">
-                <h2 class="subhead">Upcoming Events.</h2>
-            </div>
-        </div> <!-- end event-header -->
-
-        <div class="row block-large-1-2 block-900-full events-list">
-
-            <div class="column events-list__item">
-                <h3 class="display-1 events-list__item-title">
-                    <a href="#0" title="">Experiencing Boiling Point Revival Service.</a>
-                </h3>
-                <p>
-                Et consequatur nihil odio odit voluptatem qui. Dolores doloribus 
-                cupiditate totam esse dolores quod. Magni aut incidunt fugiat 
-                labore est ut non ipsam nihil. Voluptate rerum dolores unde 
-                voluptas. Et similique praesentium dolor. Et quod 
-                eius sint at quae est dolores. Beatae quo facere hic.
-                </p>
-                <ul class="events-list__meta">
-                    <li class="events-list__meta-date">Sunday, July 28, 2024</li>
-                    <li class="events-list__meta-time">4:00PM</li>
-                    <li class="events-list__meta-location">Cenon Pavilion 181 Bakori Road, PW, Opp Allington Hotel, Kubwa, Abuja.</li>
+                    <?php foreach (rows('SELECT * FROM services WHERE published = 1 ORDER BY sort, id') as $s): ?>
+                    <li><h4><?= e($s['title']) ?></h4><p><?= e($s['time']) ?><br><?= lines($s['location']) ?></p></li>
+                    <?php endforeach ?>
                 </ul>
-            </div> <!-- end events-list__item -->
-            <div class="column events-list__item">
-        
-                <div class="event-image">
-                    <img src="images/todays.jpg" alt="Event 1 Image">
-                </div>
-        
             </div>
-	<!-- end events-list__item -->
-         <!-- end events-list__item -->
-
-        </div> <!-- end events-list -->
-
-    </section> <!-- end s-events -->
-
-        <!-- Carousel Section -->
-    <div id="carouselExampleIndicators" class="carousel slide" data-ride="carousel">
-    <ol class="carousel-indicators">
-        <li data-target="#carouselExampleIndicators" data-slide-to="0" class="active"></li>
-        <li data-target="#carouselExampleIndicators" data-slide-to="1"></li>
-        <li data-target="#carouselExampleIndicators" data-slide-to="2"></li>
-    </ol>
-    <div class="carousel-inner">
-        <div class="carousel-item active">
-        <img class="d-block w-100" src="image1.jpg" alt="First slide">
         </div>
-        <div class="carousel-item">
-        <img class="d-block w-100" src="image2.jpg" alt="Second slide">
+    </section>
+
+    <!-- connect -->
+    <section class="s-connect">
+        <div class="row connect-content">
+            <?php foreach (['block1', 'block2'] as $b): if (!setting("{$b}_heading")) continue ?>
+            <div class="column large-half tab-full">
+                <h3 class="display-1"><?= e(setting("{$b}_heading")) ?></h3>
+                <p><?= lines(setting("{$b}_text")) ?></p>
+                <?php if (setting("{$b}_button")): ?><a href="<?= href(setting("{$b}_link")) ?>" class="btn btn--primary h-full-width"><?= e(setting("{$b}_button")) ?></a><?php endif ?>
+            </div>
+            <?php endforeach ?>
         </div>
-        <div class="carousel-item">
-        <img class="d-block w-100" src="image3.jpg" alt="Third slide">
+    </section>
+
+    <!-- events -->
+    <section class="s-events">
+        <div class="row events-header"><div class="column"><h2 class="subhead">Upcoming Events.</h2></div></div>
+        <?php if (!$events): ?><div class="row"><div class="column"><p>No upcoming events right now. Please check back soon.</p></div></div><?php endif ?>
+        <div class="row block-large-1-2 block-900-full events-list">
+            <?php foreach ($events as $ev) event_card($ev) ?>
+            <?php if (count($events) === 1 && $events[0]['image']): ?>
+            <div class="column events-list__item"><div class="event-image"><img src="<?= e($events[0]['image']) ?>" alt=""></div></div>
+            <?php endif ?>
         </div>
+        <?php if ($posts): ?>
+        <div class="row events-header"><div class="column"><h2 class="subhead">Latest News.</h2></div></div>
+        <div class="row block-large-1-2 block-900-full events-list">
+            <?php foreach ($posts as $post): ?>
+            <div class="column events-list__item">
+                <h3 class="display-1 events-list__item-title"><a href="post.php?slug=<?= rawurlencode($post['slug']) ?>"><?= e($post['title']) ?></a></h3>
+                <p class="post-meta"><?= e(format_date($post['post_date'])) ?></p>
+                <p><?= lines($post['summary']) ?></p>
+            </div>
+            <?php endforeach ?>
+        </div>
+        <?php endif ?>
+    </section>
+
+    <?php if ($slides): ?>
+    <!-- photo slideshow -->
+    <section class="photo-slides" id="photo-slides" aria-label="Photos" tabindex="0">
+        <?php foreach ($slides as $s): ?>
+        <figure class="photo-slides__item">
+            <?php if ($s['link']): ?><a href="<?= href($s['link']) ?>"><?php endif ?>
+            <img src="<?= e($s['image']) ?>" alt="" loading="lazy">
+            <?php if ($s['link']): ?></a><?php endif ?>
+            <figcaption><?= e($s['title']) ?></figcaption>
+        </figure>
+        <?php endforeach ?>
+    </section>
+    <?php if (count($slides) > 1): ?>
+    <div class="photo-slides__nav">
+        <button type="button" data-step="-1" aria-label="Previous photo"><img src="images/icons/icon-arrow-left.svg" alt="" width="20" height="20"></button>
+        <button type="button" data-step="1" aria-label="Next photo"><img src="images/icons/icon-arrow-right.svg" alt="" width="20" height="20"></button>
     </div>
-    <a class="carousel-control-prev" href="#carouselExampleIndicators" role="button" data-slide="prev">
-        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
-        <span class="sr-only">Previous</span>
-    </a>
-    <a class="carousel-control-next" href="#carouselExampleIndicators" role="button" data-slide="next">
-        <span class="carousel-control-next-icon" aria-hidden="true"></span>
-        <span class="sr-only">Next</span>
-    </a>
-    </div>
-    <!-- End of Carousel Section -->
+    <script>
+    document.querySelectorAll('[data-step]').forEach(function (b) {
+        b.addEventListener('click', function () {
+            var box = document.getElementById('photo-slides'), n = box.children.length, w = box.clientWidth;
+            var next = (Math.round(box.scrollLeft / w) + Number(b.dataset.step) + n) % n;
+            box.scrollTo({ left: next * w, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        });
+    });
+    </script>
+    <?php endif ?>
+    <?php endif ?>
 
-
-
-    <!-- series
-    ================================================== -->
+    <!-- messages -->
     <section class="s-series">
-
-        <div class="series-img" style="background-image: url('images/series-2000.jpg');"></div>
-
+        <div class="series-img" style="background-image: url('<?= e(str_replace(["'", '(', ')', '\\'], '', setting('messages_image'))) ?>');"></div>
         <div class="row row-y-center series-content">
-
             <div class="column large-half medium-full">
                 <h3 class="subhead">Messages</h3>
-                <h2>Shape Your Life with the Words of Life.</h2>
-                <p>
-                Aut sed amet et quis aliquid laborum minus consequatur. Animi repellendus quas. 
-                Est voluptates minima ut dolorum aliquid sint. Ratione et et molestias rerum 
-                quibusdam. Deserunt suscipit ut expedita. Non numquam aut eum perferendis 
-                molestiae praesentium aliquid voluptatum numquam dolorum aliquid sint minima.
-                </p>
-            </div> <!-- end column -->
-
+                <h2><?= e(setting('messages_heading')) ?></h2>
+                <p><?= lines(setting('messages_text')) ?></p>
+            </div>
             <div class="column large-half medium-full">
                 <div class="series-content__buttons">
-                    <a href="" class="btn btn--large h-full-width">Watch our Videos</a>
-                    <a href="" class="btn btn--large h-full-width">Listen To Messages</a>
+                    <?php if (setting('videos_link')): ?><a href="<?= href(setting('videos_link')) ?>" class="btn btn--large h-full-width">Watch our Videos</a><?php endif ?>
+                    <?php if (setting('audio_link')): ?><a href="<?= href(setting('audio_link')) ?>" class="btn btn--large h-full-width">Listen To Messages</a><?php endif ?>
                 </div>
-
+                <?php if ($podcasts): ?>
                 <div class="series-content__subscribe">
-                    <p>
-                    Never miss a message. Subscribe to our YouTube and Podcast channels.
-                    </p>
-                    
+                    <p>Never miss a message. Subscribe to our YouTube and Podcast channels.</p>
                     <ul class="series-content__subscribe-links">
-                        <li class="ss-apple-podcast"><a href="#0">Apple Podcast</a></li>
-                        <li class="ss-spotify"><a href="#0">Spotify</a></li>
-                        <li class="ss-soundcloud"><a href="#0">SoundCloud</a></li>
-                        <li class="ss-youtube"><a href="#0">Youtube</a></li>
+                        <?php foreach ($podcasts as $key => [$label, $url]): ?><li class="ss-<?= $key ?>"><a href="<?= href($url) ?>"><?= $label ?></a></li><?php endforeach ?>
                     </ul>
                 </div>
-            </div> <!-- end column -->
-            
-        </div> <!-- series-content -->
-
-    </section> <!-- end s-series -->
-
-
-    <!-- Social
-    ================================================== -->
-    <section class="s-social">
-            
-        <div class="row social-content">
-            <div class="column">
-                <ul class="social-list">
-                    <li class="social-list__item">
-                        <a href="#0" title="">
-                            <span class="social-list__icon social-list__icon--facebook"></span>
-                            <span class="social-list__text">Facebook</span>
-                        </a>
-                    </li>
-                    <li class="social-list__item">
-                        <a href="#0" title="">
-                            <span class="social-list__icon social-list__icon--twitter"></span>
-                            <span class="social-list__text">Twitter</span>
-                        </a>
-                    </li>
-                    <li class="social-list__item">
-                        <a href="#0" title="">
-                            <span class="social-list__icon social-list__icon--instagram"></span>
-                            <span class="social-list__text">Instagram</span>
-                        </a>
-                    </li>
-                    <li class="social-list__item">
-                        <a href="#0" title="">
-                            <span class="social-list__icon social-list__icon--email"></span>
-                            <span class="social-list__text">Email</span>
-                        </a>
-                    </li>
-                </ul>
+                <?php endif ?>
             </div>
-        </div> <!-- end social-content -->
-
-    </section> <!-- end s-social -->
-
-
-    <!-- footer
-    ================================================== -->
-   <?php include 'footer.php';?>
+        </div>
+    </section>
+<?php require __DIR__ . '/includes/footer.php';

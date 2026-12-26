@@ -1,0 +1,52 @@
+<?php
+// Set before including: $page_title, and optionally $page_description, $current ('home', 'events', 'news' or a page slug).
+$current ??= '';
+$menu = [[0, 'home', 'Home', 'index.php'], [20, 'events', 'Events', 'events.php']];
+if (row('SELECT id FROM posts WHERE published = 1 AND post_date <= ? LIMIT 1', [date('Y-m-d')])) {
+    $menu[] = [30, 'news', 'News', 'posts.php'];
+}
+foreach (rows('SELECT * FROM pages WHERE published = 1 AND in_menu = 1') as $p) {
+    $menu[] = [$p['sort'], $p['slug'], $p['menu_label'] ?: $p['title'], 'page.php?slug=' . rawurlencode($p['slug'])];
+}
+usort($menu, fn($a, $b) => $a[0] <=> $b[0]);
+?>
+<!DOCTYPE html>
+<html class="no-js" lang="en">
+<head>
+    <meta charset="utf-8">
+    <title><?= e(empty($page_title) ? setting('site_name') : $page_title . ' - ' . setting('site_name')) ?></title>
+    <meta name="description" content="<?= e($page_description ?? '') ?>">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/main.css">
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/modernizr.js"></script>
+
+    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+    <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="favicon-16x16.png">
+    <link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+    <link rel="manifest" href="site.webmanifest">
+    <meta name="theme-color" content="#ffffff">
+</head>
+
+<body id="top">
+
+    <div id="preloader">
+        <div id="loader" class="dots-jump"><div></div><div></div><div></div></div>
+    </div>
+
+    <header class="s-header">
+        <div class="header-logo">
+            <a class="site-logo" href="index.php"><img src="<?= e(setting('logo')) ?>" alt="<?= e(setting('site_name')) ?>"></a>
+        </div>
+        <nav class="header-nav-wrap">
+            <ul class="header-nav">
+                <?php foreach ($menu as [, $key, $label, $url]): ?>
+                <li<?= $key === $current ? ' class="current"' : '' ?>><a href="<?= e($url) ?>"><?= e($label) ?></a></li>
+                <?php endforeach ?>
+            </ul>
+        </nav>
+        <a class="header-menu-toggle" href="#0"><span>Menu</span></a>
+    </header>

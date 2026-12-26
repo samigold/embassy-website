@@ -1,0 +1,16 @@
+Options -Indexes
+DirectoryIndex index.php
+
+# Never serve .git and other hidden files
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule (^|/)\. - [F]
+
+    # Old static addresses keep working
+    RewriteCond %{REQUEST_URI} ^(.*/)index\.html$
+    RewriteRule ^index\.html$ %1 [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)events(-single)?\.html$
+    RewriteRule ^events(-single)?\.html$ %1events.php [R=301,L]
+    RewriteCond %{REQUEST_URI} ^(.*/)(about|contact|volunteer|connect-group)\.(html|php)$
+    RewriteRule ^(about|contact|volunteer|connect-group)\.(html|php)$ %1page.php?slug=%2 [R=301,L]
+</IfModule>
